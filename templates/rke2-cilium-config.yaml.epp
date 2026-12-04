@@ -54,3 +54,11 @@ spec:
 <%- if $policycidrmatchmode != undef { -%>
     policyCIDRMatchMode: "<%= $policycidrmatchmode %>"
 <%- } -%>
+<%- if $k8sclusternetworkpolicyenabled != undef or $k8sclusternetworkpolicyinstallcrds != undef { -%>
+    k8sClusterNetworkPolicy:
+      enabled: <%= $k8sclusternetworkpolicyenabled %>
+      installCRDs: <%= $k8sclusternetworkpolicyinstallcrds %>
+<%- } -%>
+<%- if $nodeselectorlabels != undef { -%>
+    nodeSelectorLabels: <%= $nodeselectorlabels %>
+<%- } -%>
